@@ -611,6 +611,23 @@ export function PilotDeckStudio() {
   return (
     <div className="pilotdeck-shell">
       <section className="pilotdeck-panel">
+        <div className="pilotdeck-masthead pilotdeck-masthead-compact">
+          <div className="pilotdeck-brandmark">
+            <span>PD</span>
+          </div>
+          <div className="min-w-0">
+            <p className="pilotdeck-label">PilotDeck // working studio</p>
+            <h2 className="mt-2 font-display text-3xl leading-none font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
+              Shape the pilot before engineering inherits the ambiguity.
+            </h2>
+          </div>
+          <div className="pilotdeck-ledger">
+            <span>Discovery intake</span>
+            <span>Scored backlog</span>
+            <span>Rollout brief</span>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="pilotdeck-chip-row">

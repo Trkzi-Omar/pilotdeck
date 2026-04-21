@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: "Fraunces", serif;
-  --font-body: "Source Sans 3", sans-serif;
-  --pilotdeck-bg: #f2ede3;
-  --pilotdeck-ink: #11233c;
-  --pilotdeck-muted: #5b6679;
-  --pilotdeck-line: rgba(17, 35, 60, 0.12);
-  --pilotdeck-panel: rgba(255, 252, 246, 0.9);
-  --pilotdeck-panel-strong: rgba(255, 255, 255, 0.92);
-  --pilotdeck-accent: #1742a0;
-  --pilotdeck-accent-soft: #dfe7ff;
-  --pilotdeck-signal: #ce6a36;
-  --pilotdeck-success: #16775b;
-  --pilotdeck-shadow: 0 20px 70px rgba(17, 35, 60, 0.08);
+  --pilotdeck-bg: #efe6d7;
+  --pilotdeck-ink: #1e1b18;
+  --pilotdeck-muted: #665b52;
+  --pilotdeck-line: rgba(30, 27, 24, 0.14);
+  --pilotdeck-panel: rgba(254, 249, 240, 0.92);
+  --pilotdeck-panel-strong: rgba(255, 252, 246, 0.95);
+  --pilotdeck-accent: #8e2f24;
+  --pilotdeck-accent-soft: #f2ddd1;
+  --pilotdeck-signal: #c7862b;
+  --pilotdeck-success: #1f6b57;
+  --pilotdeck-shadow: 0 26px 72px rgba(45, 34, 26, 0.1);
 }
 
 * {
@@ -29,10 +27,25 @@ body {
   margin: 0;
   color: var(--pilotdeck-ink);
   background:
-    radial-gradient(circle at top left, rgba(23, 66, 160, 0.12), transparent 25%),
-    radial-gradient(circle at 85% 18%, rgba(206, 106, 54, 0.14), transparent 18%),
-    linear-gradient(180deg, #f7f4eb 0%, var(--pilotdeck-bg) 100%);
+    radial-gradient(circle at top left, rgba(142, 47, 36, 0.09), transparent 25%),
+    radial-gradient(circle at 85% 18%, rgba(199, 134, 43, 0.12), transparent 18%),
+    linear-gradient(180deg, #f8f0e4 0%, var(--pilotdeck-bg) 100%);
   font-family: var(--font-body);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(30, 27, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 27, 24, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.72), transparent 22%);
+  background-size: 100% 2.4rem, 2.4rem 100%, auto;
+  opacity: 0.3;
+  mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 92%);
 }
 
 a {
@@ -58,6 +71,16 @@ textarea {
 .pilotdeck-home,
 .pilotdeck-shell {
   padding: 1.25rem;
+}
+
+.pilotdeck-site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pilotdeck-site-main {
+  flex: 1;
 }
 
 .pilotdeck-home-shell,
@@ -95,12 +118,12 @@ textarea {
 
 .pilotdeck-card-subtle {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(248, 244, 237, 0.85));
+    linear-gradient(180deg, rgba(255, 254, 250, 0.9), rgba(248, 242, 234, 0.88));
 }
 
 .pilotdeck-card-hero {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(232, 238, 255, 0.86));
+    linear-gradient(135deg, rgba(255, 252, 246, 0.98), rgba(247, 227, 214, 0.88));
 }
 
 .pilotdeck-empty-state {
@@ -116,9 +139,73 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(130deg, rgba(255, 255, 255, 0.32), transparent 36%),
-    radial-gradient(circle at top right, rgba(23, 66, 160, 0.08), transparent 26%);
+    linear-gradient(130deg, rgba(255, 255, 255, 0.36), transparent 36%),
+    radial-gradient(circle at top right, rgba(142, 47, 36, 0.08), transparent 26%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 23px,
+      rgba(30, 27, 24, 0.02) 23px 24px
+    );
   pointer-events: none;
+}
+
+.pilotdeck-masthead {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  border: 1px solid var(--pilotdeck-line);
+  border-radius: 1.6rem;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.94), rgba(248, 240, 229, 0.9));
+  box-shadow: var(--pilotdeck-shadow);
+  padding: 1rem 1.15rem;
+}
+
+.pilotdeck-masthead-compact {
+  margin-bottom: 1.5rem;
+}
+
+.pilotdeck-brandmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(142, 47, 36, 0.22);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.68), transparent 55%),
+    linear-gradient(180deg, rgba(142, 47, 36, 0.1), rgba(142, 47, 36, 0.02));
+  color: var(--pilotdeck-accent);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 32px rgba(142, 47, 36, 0.08);
+}
+
+.pilotdeck-ledger {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pilotdeck-ledger span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pilotdeck-muted);
 }
 
 .pilotdeck-chip-row {
@@ -156,7 +243,7 @@ textarea {
   justify-content: center;
   min-width: 5rem;
   border-radius: 999px;
-  background: var(--pilotdeck-ink);
+  background: linear-gradient(135deg, #241d18, #51362b);
   padding: 0.55rem 0.95rem;
   font-size: 0.95rem;
   font-weight: 700;
@@ -225,9 +312,9 @@ textarea {
 
 .pilotdeck-button-primary {
   border: 0;
-  background: linear-gradient(135deg, var(--pilotdeck-accent), #3963c4);
+  background: linear-gradient(135deg, var(--pilotdeck-accent), #b94d3d);
   color: white;
-  box-shadow: 0 18px 44px rgba(23, 66, 160, 0.22);
+  box-shadow: 0 18px 44px rgba(142, 47, 36, 0.18);
 }
 
 .pilotdeck-button-primary:hover,
@@ -240,15 +327,15 @@ textarea {
 .pilotdeck-button-primary:focus-visible,
 .pilotdeck-button-secondary:focus-visible,
 .pilotdeck-saved-workspace:focus-visible {
-  outline: 3px solid rgba(23, 66, 160, 0.24);
+  outline: 3px solid rgba(142, 47, 36, 0.22);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(23, 66, 160, 0.08);
+  box-shadow: 0 0 0 6px rgba(142, 47, 36, 0.08);
 }
 
 .pilotdeck-upload:focus-within {
-  outline: 3px solid rgba(23, 66, 160, 0.24);
+  outline: 3px solid rgba(142, 47, 36, 0.22);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(23, 66, 160, 0.08);
+  box-shadow: 0 0 0 6px rgba(142, 47, 36, 0.08);
 }
 
 .pilotdeck-button-secondary,
@@ -295,7 +382,7 @@ textarea {
 .pilotdeck-side-note {
   border-radius: 1.7rem;
   border: 1px solid var(--pilotdeck-line);
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.72);
   padding: 1rem;
 }
 
@@ -304,15 +391,15 @@ textarea {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(23, 66, 160, 0.18);
-  border: 1px solid rgba(23, 66, 160, 0.4);
-  box-shadow: 0 10px 24px rgba(23, 66, 160, 0.16);
+  background: rgba(142, 47, 36, 0.15);
+  border: 1px solid rgba(142, 47, 36, 0.36);
+  box-shadow: 0 10px 24px rgba(142, 47, 36, 0.16);
 }
 
 .pilotdeck-matrix-dot-active {
-  background: rgba(206, 106, 54, 0.22);
-  border-color: rgba(206, 106, 54, 0.48);
-  box-shadow: 0 14px 32px rgba(206, 106, 54, 0.2);
+  background: rgba(199, 134, 43, 0.22);
+  border-color: rgba(199, 134, 43, 0.48);
+  box-shadow: 0 14px 32px rgba(199, 134, 43, 0.2);
 }
 
 .pilotdeck-matrix-tooltip {
@@ -323,7 +410,7 @@ textarea {
   min-width: 13rem;
   border-radius: 0.95rem;
   border: 1px solid var(--pilotdeck-line);
-  background: rgba(17, 35, 60, 0.94);
+  background: rgba(30, 27, 24, 0.94);
   padding: 0.55rem 0.75rem;
   font-size: 0.74rem;
   font-weight: 700;
@@ -337,6 +424,79 @@ textarea {
 
 .group:hover .pilotdeck-matrix-tooltip {
   opacity: 1;
+}
+
+.pilotdeck-footer-wrap {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.pilotdeck-footer {
+  max-width: 92rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--pilotdeck-line);
+  border-radius: 1.7rem;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.95), rgba(248, 239, 228, 0.92));
+  box-shadow: var(--pilotdeck-shadow);
+  padding: 1rem 1.15rem;
+}
+
+.pilotdeck-footer-title {
+  margin-top: 0.45rem;
+  max-width: 56rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--pilotdeck-ink);
+}
+
+.pilotdeck-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 47, 36, 0.22);
+  background: rgba(142, 47, 36, 0.08);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pilotdeck-accent);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.pilotdeck-footer-link::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pilotdeck-signal), var(--pilotdeck-accent));
+  box-shadow: 0 0 12px rgba(142, 47, 36, 0.24);
+}
+
+.pilotdeck-footer-link:hover,
+.pilotdeck-footer-link:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(142, 47, 36, 0.12);
+  border-color: rgba(142, 47, 36, 0.3);
+  outline: none;
+}
+
+@media (min-width: 900px) {
+  .pilotdeck-masthead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
 }
 
 .pilotdeck-saved-workspace {

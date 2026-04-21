@@ -39,6 +39,23 @@ export default function HomePage() {
   return (
     <main className="pilotdeck-home">
       <section className="pilotdeck-home-shell">
+        <div className="pilotdeck-masthead">
+          <div className="pilotdeck-brandmark">
+            <span>PD</span>
+          </div>
+          <div className="min-w-0">
+            <p className="pilotdeck-label">PilotDeck // strategic studio</p>
+            <h2 className="mt-2 font-display text-3xl leading-none font-semibold tracking-[-0.05em] text-slate-950 sm:text-4xl">
+              A decision room for qualifying GenAI bets before implementation starts.
+            </h2>
+          </div>
+          <div className="pilotdeck-ledger">
+            <span>Opportunity archive</span>
+            <span>Pilot shortlist</span>
+            <span>Executive memo</span>
+          </div>
+        </div>
+
         <div className="pilotdeck-home-hero">
           <div className="pilotdeck-chip-row">
             <span className="pilotdeck-chip">GenAI roadmap studio</span>
@@ -47,7 +64,7 @@ export default function HomePage() {
 
           <div className="mt-7 grid gap-8 xl:grid-cols-[1.08fr_0.92fr] xl:items-start">
             <div>
-              <h1 className="max-w-5xl font-display text-5xl leading-[0.9] font-semibold tracking-[-0.06em] text-slate-950 sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-5xl font-display text-5xl leading-[0.88] font-semibold tracking-[-0.06em] text-slate-950 sm:text-6xl lg:text-7xl">
                 Decide what the first AI pilot should be before the build even starts.
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-9 text-slate-700 sm:text-xl">

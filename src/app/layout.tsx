@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
-import { Fraunces, Source_Sans_3 } from "next/font/google"
+import { Bodoni_Moda, Commissioner } from "next/font/google"
 
 import "./globals.css"
 
-const fraunces = Fraunces({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   variable: "--font-display",
 })
 
-const sourceSans = Source_Sans_3({
+const commissioner = Commissioner({
   subsets: ["latin"],
   variable: "--font-body",
 })
@@ -25,8 +25,28 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${bodoni.variable} ${commissioner.variable}`}>
+      <body className="pilotdeck-site">
+        <div className="pilotdeck-site-main">{children}</div>
+        <footer className="pilotdeck-footer-wrap">
+          <div className="pilotdeck-footer">
+            <div>
+              <p className="pilotdeck-label">PilotDeck identity</p>
+              <h2 className="pilotdeck-footer-title">
+                A strategy-room brand for deciding what deserves to become the first AI pilot.
+              </h2>
+            </div>
+            <a
+              href="https://omartrkzi.com"
+              target="_blank"
+              rel="noreferrer"
+              className="pilotdeck-footer-link"
+            >
+              omartrkzi.com
+            </a>
+          </div>
+        </footer>
+      </body>
     </html>
   )
 }
