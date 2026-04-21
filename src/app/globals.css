@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Fraunces", serif;
+  --font-body: "Source Sans 3", sans-serif;
+  --pilotdeck-bg: #f2ede3;
+  --pilotdeck-ink: #11233c;
+  --pilotdeck-muted: #5b6679;
+  --pilotdeck-line: rgba(17, 35, 60, 0.12);
+  --pilotdeck-panel: rgba(255, 252, 246, 0.9);
+  --pilotdeck-panel-strong: rgba(255, 255, 255, 0.92);
+  --pilotdeck-accent: #1742a0;
+  --pilotdeck-accent-soft: #dfe7ff;
+  --pilotdeck-signal: #ce6a36;
+  --pilotdeck-success: #16775b;
+  --pilotdeck-shadow: 0 20px 70px rgba(17, 35, 60, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--pilotdeck-ink);
+  background:
+    radial-gradient(circle at top left, rgba(23, 66, 160, 0.12), transparent 25%),
+    radial-gradient(circle at 85% 18%, rgba(206, 106, 54, 0.14), transparent 18%),
+    linear-gradient(180deg, #f7f4eb 0%, var(--pilotdeck-bg) 100%);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.pilotdeck-home,
+.pilotdeck-shell {
+  padding: 1.25rem;
+}
+
+.pilotdeck-home-shell,
+.pilotdeck-shell {
+  max-width: 92rem;
+  margin: 0 auto;
+}
+
+.pilotdeck-home-hero,
+.pilotdeck-panel,
+.pilotdeck-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--pilotdeck-line);
+  background: var(--pilotdeck-panel);
+  box-shadow: var(--pilotdeck-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.pilotdeck-home-hero,
+.pilotdeck-panel {
+  border-radius: 2rem;
+  padding: 1.6rem;
+}
+
+.pilotdeck-card {
+  border-radius: 1.7rem;
+  padding: 1.35rem;
+}
+
+.pilotdeck-card-strong {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(249, 246, 240, 0.96));
+}
+
+.pilotdeck-card-subtle {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(248, 244, 237, 0.85));
+}
+
+.pilotdeck-card-hero {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(232, 238, 255, 0.86));
+}
+
+.pilotdeck-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pilotdeck-home-hero::before,
+.pilotdeck-panel::before,
+.pilotdeck-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, rgba(255, 255, 255, 0.32), transparent 36%),
+    radial-gradient(circle at top right, rgba(23, 66, 160, 0.08), transparent 26%);
+  pointer-events: none;
+}
+
+.pilotdeck-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pilotdeck-chip,
+.pilotdeck-pill,
+.pilotdeck-inline-note,
+.pilotdeck-side-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.74);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pilotdeck-muted);
+}
+
+.pilotdeck-pill {
+  background: var(--pilotdeck-accent-soft);
+  color: var(--pilotdeck-accent);
+}
+
+.pilotdeck-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  border-radius: 999px;
+  background: var(--pilotdeck-ink);
+  padding: 0.55rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+}
+
+.pilotdeck-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pilotdeck-muted);
+}
+
+.pilotdeck-field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pilotdeck-field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pilotdeck-muted);
+}
+
+.pilotdeck-field input,
+.pilotdeck-field select,
+.pilotdeck-field textarea {
+  width: 100%;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(17, 35, 60, 0.14);
+  background: rgba(255, 255, 255, 0.86);
+  padding: 0.95rem 1rem;
+  color: var(--pilotdeck-ink);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.pilotdeck-field textarea {
+  resize: vertical;
+}
+
+.pilotdeck-field input:focus,
+.pilotdeck-field select:focus,
+.pilotdeck-field textarea:focus {
+  border-color: rgba(23, 66, 160, 0.5);
+  box-shadow: 0 0 0 4px rgba(23, 66, 160, 0.08);
+}
+
+.pilotdeck-button-primary,
+.pilotdeck-button-secondary,
+.pilotdeck-upload,
+.pilotdeck-saved-workspace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.9rem 1.25rem;
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  cursor: pointer;
+}
+
+.pilotdeck-button-primary {
+  border: 0;
+  background: linear-gradient(135deg, var(--pilotdeck-accent), #3963c4);
+  color: white;
+  box-shadow: 0 18px 44px rgba(23, 66, 160, 0.22);
+}
+
+.pilotdeck-button-primary:hover,
+.pilotdeck-button-secondary:hover,
+.pilotdeck-upload:hover,
+.pilotdeck-saved-workspace:hover {
+  transform: translateY(-1px);
+}
+
+.pilotdeck-button-primary:focus-visible,
+.pilotdeck-button-secondary:focus-visible,
+.pilotdeck-saved-workspace:focus-visible {
+  outline: 3px solid rgba(23, 66, 160, 0.24);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(23, 66, 160, 0.08);
+}
+
+.pilotdeck-upload:focus-within {
+  outline: 3px solid rgba(23, 66, 160, 0.24);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(23, 66, 160, 0.08);
+}
+
+.pilotdeck-button-secondary,
+.pilotdeck-upload {
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--pilotdeck-ink);
+}
+
+.pilotdeck-button-primary:disabled {
+  cursor: wait;
+  transform: none;
+  opacity: 0.82;
+}
+
+.pilotdeck-upload {
+  position: relative;
+  overflow: hidden;
+}
+
+.pilotdeck-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pilotdeck-slider {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 0.9rem;
+  font-size: 0.92rem;
+  color: var(--pilotdeck-ink);
+}
+
+.pilotdeck-slider input[type="range"] {
+  width: 100%;
+}
+
+.pilotdeck-home-summary,
+.pilotdeck-side-note {
+  border-radius: 1.7rem;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.76);
+  padding: 1rem;
+}
+
+.pilotdeck-matrix-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(23, 66, 160, 0.18);
+  border: 1px solid rgba(23, 66, 160, 0.4);
+  box-shadow: 0 10px 24px rgba(23, 66, 160, 0.16);
+}
+
+.pilotdeck-matrix-dot-active {
+  background: rgba(206, 106, 54, 0.22);
+  border-color: rgba(206, 106, 54, 0.48);
+  box-shadow: 0 14px 32px rgba(206, 106, 54, 0.2);
+}
+
+.pilotdeck-matrix-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.7rem);
+  transform: translateX(-50%);
+  min-width: 13rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(17, 35, 60, 0.94);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: white;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+  text-align: center;
+}
+
+.group:hover .pilotdeck-matrix-tooltip {
+  opacity: 1;
+}
+
+.pilotdeck-saved-workspace {
+  width: 100%;
+  justify-content: space-between;
+  border: 1px solid var(--pilotdeck-line);
+  background: rgba(255, 255, 255, 0.82);
+  padding-inline: 1rem;
+}
+
+pre {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .pilotdeck-home,
+  .pilotdeck-shell {
+    padding: 0.8rem;
+  }
+
+  .pilotdeck-home-hero,
+  .pilotdeck-panel,
+  .pilotdeck-card {
+    border-radius: 1.5rem;
+  }
+}

@@ -41,8 +41,23 @@ PilotDeck exists to help a deployment engineer or solutions lead:
 - [docs/PRD.md](/Users/trkzi.omar/side/pilotdeck/docs/PRD.md)
 - [docs/delivery-plan.md](/Users/trkzi.omar/side/pilotdeck/docs/delivery-plan.md)
 - [docs/portfolio-rationale.md](/Users/trkzi.omar/side/pilotdeck/docs/portfolio-rationale.md)
+- [project-assets/portfolio-summary.md](/Users/trkzi.omar/side/pilotdeck/project-assets/portfolio-summary.md)
 
-## Suggested Stack
+## Live App
+
+- Production: [pilotdeck.vercel.app](https://pilotdeck.vercel.app)
+- Studio: [pilotdeck.vercel.app/studio](https://pilotdeck.vercel.app/studio)
+- Repository: [github.com/Trkzi-Omar/pilotdeck](https://github.com/Trkzi-Omar/pilotdeck)
+
+## MVP Features
+
+- Scenario-driven discovery intake for e-commerce, airline disruption, and insurance claims teams
+- Weighted prioritization engine that ranks candidate AI use cases by value, feasibility, data readiness, risk control, and time-to-value
+- Recommended pilot brief with phased rollout, dependencies, guardrails, evaluation dimensions, and KPI suggestions
+- Executive memo export and Markdown report download
+- Local workspace saving for demo flows, with stale analysis intentionally discarded across deployments for safer reloads
+
+## Stack
 
 - Next.js
 - TypeScript
@@ -57,4 +72,10 @@ PilotDeck exists to help a deployment engineer or solutions lead:
 
 ## Status
 
-Discovery and product definition are complete enough to begin implementation.
+PilotDeck is now a deployed MVP on Vercel. The current version is intentionally deterministic and works without external credentials so it remains reliable as a portfolio demo.
+
+Next expansion points are already defined in the PRD:
+
+- add OpenAI-assisted artifact synthesis and solution-brief enrichment
+- persist workspaces in Postgres instead of browser local storage
+- introduce collaborative review, versioning, and export templates for customer-facing use

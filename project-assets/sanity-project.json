@@ -1,0 +1,60 @@
+{
+  "title": "PilotDeck",
+  "slug": {
+    "_type": "slug",
+    "current": "pilotdeck"
+  },
+  "description": "PilotDeck is a GenAI roadmap and prioritization studio that turns messy discovery inputs into a ranked use-case backlog, a recommended first pilot, and an executive-ready rollout memo.",
+  "mainImageLocalPath": "project-assets/screenshots/pilotdeck-home.png",
+  "mainImageAlt": "PilotDeck homepage showing the strategy narrative, scenario packs, and product positioning for the roadmap studio.",
+  "color": "bg-amber-50",
+  "linkGithub": "https://github.com/Trkzi-Omar/pilotdeck",
+  "linkLive": "https://pilotdeck.vercel.app",
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Zod",
+    "Playwright",
+    "Vercel"
+  ],
+  "featured": true,
+  "publishedAt": "2026-04-21T00:00:00.000Z",
+  "body": [
+    {
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "text": "PilotDeck is built around the part of AI deployment work that most demos ignore: deciding what to build first. It takes discovery notes, workflow context, systems, constraints, and success metrics, then turns them into a scored backlog of candidate AI use cases and a recommended first pilot."
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "text": "The MVP includes seeded scenario packs, a deterministic prioritization engine, a value-versus-feasibility matrix, a recommended pilot brief, and an executive memo export. It is intentionally reliable without external credentials so it works well as a live portfolio demo."
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "style": "normal",
+      "children": [
+        {
+          "_type": "span",
+          "text": "From a portfolio perspective, PilotDeck demonstrates discovery discipline, solution design, rollout planning, stakeholder communication, and pragmatic product thinking. It complements an implementation-heavy project like ResolveOps by showing the upstream advisory work that strong AI deployment engineers also need to lead."
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "mainImage": "Upload project-assets/screenshots/pilotdeck-home.png to Sanity and use the alt text above.",
+    "supportingImage": "Optional secondary screenshot: project-assets/screenshots/pilotdeck-studio.png"
+  }
+}
